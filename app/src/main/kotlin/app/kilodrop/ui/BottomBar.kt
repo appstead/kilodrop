@@ -30,7 +30,7 @@ import app.kilodrop.R
 fun BottomBar(current: Screen, onScreen: (Screen) -> Unit, onAdd: () -> Unit) {
     Row(Modifier.fillMaxWidth().background(colors.card).padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Tab("📉", R.string.progress, Screen.PROGRESS, current, onScreen)
-        Tab("⚖️", R.string.bmi_short, Screen.BODY, current, onScreen)
+        Tab("📔", R.string.diary_title, Screen.DIARY, current, onScreen)
         val add = stringResource(R.string.add_weight)
         Box(
             Modifier.padding(horizontal = 6.dp).size(60.dp).clip(CircleShape).background(colors.mint).clickable(onClick = onAdd)

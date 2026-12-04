@@ -158,7 +158,39 @@
     <string name="insights_how">Рахуються лише ранки, коли є вага і за попередній день. Тег описує день напередодні.</string>
     <string name="backup_hint">Копія у файл і синхронізація з Google Drive</string>
 
-    <string name="bmi_short">ІМТ</string>
+    <string name="diary_title">Щоденник</string>
+    <string name="diary_search">Пошук у нотатках і тегах</string>
+    <string name="diary_clear">Очистити пошук</string>
+    <string name="diary_previous_month">Попередній місяць</string>
+    <string name="diary_next_month">Наступний місяць</string>
+    <string name="diary_legend">Зелений: вага менша за попередню, червоний: більша. Крапка: є теги чи нотатка.</string>
+    <string name="diary_month_entries">Нотатки й теги за місяць</string>
+    <string name="diary_month_empty">За цей місяць нотаток і тегів немає. Натисни день у календарі, щоб додати.</string>
+    <string name="diary_found">Знайдено днів: %1$d</string>
+    <string name="diary_nothing">Нічого не знайдено</string>
+    <string-array name="months">
+        <item>Січень</item>
+        <item>Лютий</item>
+        <item>Березень</item>
+        <item>Квітень</item>
+        <item>Травень</item>
+        <item>Червень</item>
+        <item>Липень</item>
+        <item>Серпень</item>
+        <item>Вересень</item>
+        <item>Жовтень</item>
+        <item>Листопад</item>
+        <item>Грудень</item>
+    </string-array>
+    <string-array name="weekdays">
+        <item>Пн</item>
+        <item>Вт</item>
+        <item>Ср</item>
+        <item>Чт</item>
+        <item>Пт</item>
+        <item>Сб</item>
+        <item>Нд</item>
+    </string-array>
     <string name="backup_title">Резервна копія</string>
     <string name="restore_offer">Вже є копія? Відновити</string>
     <string name="drive_explainer">Історія зберігається в прихованій теці застосунку на твоєму Google Drive і зливається між телефонами. Інших файлів KiloDrop не бачить.</string>

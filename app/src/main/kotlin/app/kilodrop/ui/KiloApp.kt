@@ -22,7 +22,7 @@ import app.kilodrop.domain.Setup
 import app.kilodrop.domain.WeightEntry
 import java.time.LocalDate
 
-enum class Screen { PROGRESS, INSIGHTS, BODY, DATA, DAYS, BACKUP }
+enum class Screen { PROGRESS, DIARY, INSIGHTS, BODY, DATA, DAYS, BACKUP }
 
 interface KiloActions {
     fun saveSetup(setup: Setup, todayWeight: WeightEntry?)
@@ -76,14 +76,16 @@ fun KiloApp(
         }
         val currentKg = remember(setup.goal, state.entries) { ProgressCalculator.series(setup.goal, state.entries).last().weightKg }
         when (screen) {
-            Screen.PROGRESS, Screen.INSIGHTS -> Column(Modifier.fillMaxSize()) {
+            Screen.PROGRESS, Screen.DIARY, Screen.INSIGHTS -> Column(Modifier.fillMaxSize()) {
                 Box(Modifier.weight(1f)) {
-                    if (screen == Screen.INSIGHTS) {
-                        InsightsScreen(setup.goal, state.entries, onBack = { onScreen(Screen.PROGRESS) })
-                    } else {
-                        ProgressScreen(
+                    val edit: (LocalDate) -> Unit = { editingDay = it.toEpochDay() }
+                    val home = { onScreen(Screen.PROGRESS) }
+                    when (screen) {
+                        Screen.DIARY -> DiaryScreen(setup.goal, state.entries, today, onEdit = edit, onBack = home)
+                        Screen.INSIGHTS -> InsightsScreen(setup.goal, state.entries, onBack = home)
+                        else -> ProgressScreen(
                             setup, state.entries, today,
-                            onEdit = { editingDay = it.toEpochDay() },
+                            onEdit = edit,
                             onBody = { onScreen(Screen.BODY) },
                             onDays = { onScreen(Screen.DAYS) },
                         )

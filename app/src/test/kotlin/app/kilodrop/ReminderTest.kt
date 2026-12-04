@@ -169,7 +169,7 @@ class ReminderSettingTest {
     fun `blocked notifications are said out loud`() {
         var opened = false
         compose.setContent {
-            KiloTheme { SettingsSection(DeviceSettings(true, eight), true, {}, {}, {}, { opened = true }) }
+            KiloTheme { SettingsSection(DeviceSettings(true, eight), true, {}, {}, {}, { opened = true }, {}) }
         }
         compose.onNodeWithText("Відкрити налаштування сповіщень").performClick()
         assertTrue(opened)

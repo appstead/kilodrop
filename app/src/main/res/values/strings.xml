@@ -157,6 +157,10 @@
     <string name="insights_progress">%1$s  %2$s: ранків %3$d з %4$d</string>
     <string name="insights_how">Рахуються лише ранки, коли є вага і за попередній день. Тег описує день напередодні.</string>
     <string name="backup_hint">Копія у файл і синхронізація з Google Drive</string>
+    <string name="private_widget">Приватний віджет</string>
+    <string name="private_widget_hint">Віджет не показує вагу, ІМТ, дати й графік, лише частку пройденого шляху.</string>
+    <string name="widget_hidden_weight">••.• кг</string>
+    <string name="widget_path">%1$d%% шляху</string>
     <string name="reminder_setting">Нагадувати зважитись</string>
     <string name="reminder_hint">Раз на день, якщо ваги за сьогодні ще нема. Android може трохи затримати нагадування, щоб берегти батарею.</string>
     <string name="reminder_time">О %1$s  ·  змінити ›</string>

@@ -36,13 +36,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.kilodrop.KiloDropApp
 import app.kilodrop.R
 import app.kilodrop.data.AppSettings
 import app.kilodrop.data.DeviceSettings
 import app.kilodrop.reminder.Reminders
+import app.kilodrop.widget.KiloDropWidget
 import java.time.LocalTime
+import kotlinx.coroutines.launch
 
 /** [SettingsSection] wired to this phone: stored choices, the notification permission, the schedule. */
 @Composable
@@ -81,6 +85,11 @@ fun SettingsRoute(onBackup: () -> Unit) {
             }
         },
         onReminderTime = { remind(settings.reminderOn, it) },
+        onPrivateWidget = { on ->
+            store.setPrivateWidget(on)
+            val app = context.applicationContext as KiloDropApp
+            app.scope.launch { KiloDropWidget().updateAll(app) }
+        },
         onNotificationSettings = {
             context.startActivity(
                 Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName),
@@ -98,6 +107,7 @@ fun SettingsSection(
     onReminder: (Boolean) -> Unit,
     onReminderTime: (LocalTime) -> Unit,
     onNotificationSettings: () -> Unit,
+    onPrivateWidget: (Boolean) -> Unit,
 ) {
     var picking by rememberSaveable { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -120,6 +130,10 @@ fun SettingsSection(
                     Label(stringResource(R.string.reminder_open_settings), 13.sp, FontWeight.Bold, colors.mint)
                 }
             }
+        }
+        KiloCard(Modifier.fillMaxWidth()) {
+            SwitchRow("🙈  " + stringResource(R.string.private_widget), settings.privateWidget, onPrivateWidget, "private")
+            Label(stringResource(R.string.private_widget_hint), 11.sp, color = colors.muted)
         }
     }
     if (picking) TimeDialog(settings.reminderAt, onReminderTime) { picking = false }

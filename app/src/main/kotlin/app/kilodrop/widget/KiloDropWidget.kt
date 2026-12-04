@@ -50,6 +50,7 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import app.kilodrop.R
 import app.kilodrop.chart.ChartModel
+import app.kilodrop.data.AppSettings
 import app.kilodrop.domain.AppState
 import app.kilodrop.domain.Bmi
 import app.kilodrop.domain.Format
@@ -76,9 +77,11 @@ class KiloDropWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val states = context.repository.state
         val initial = states.first()
+        val settings = AppSettings(context)
         provideContent {
             val state by states.collectAsState(initial)
-            WidgetContent(state, LocalDate.now())
+            val device by settings.changes.collectAsState(settings.current)
+            WidgetContent(state, LocalDate.now(), device.privateWidget)
         }
     }
 }
@@ -102,7 +105,7 @@ private fun style(size: TextUnit, res: Int = R.color.kd_text, weight: FontWeight
     TextStyle(color = color(res), fontSize = size, fontWeight = weight)
 
 @Composable
-fun WidgetContent(state: AppState, today: LocalDate) {
+fun WidgetContent(state: AppState, today: LocalDate, private: Boolean = false) {
     val context = LocalContext.current
     val openApp = actionStartActivity(Intent(context, MainActivity::class.java))
     val setup = state.setup
@@ -112,7 +115,9 @@ fun WidgetContent(state: AppState, today: LocalDate) {
     }
     val progress = ProgressCalculator.calculate(setup.goal, state.entries, today)
     Surface(openApp) {
-        if (progress.reached) {
+        if (private) {
+            Hidden(progress)
+        } else if (progress.reached) {
             Reached(progress)
         } else {
             when (layoutFor(LocalSize.current)) {
@@ -301,6 +306,27 @@ private fun Small(progress: Progress) {
             Image(ImageProvider(R.drawable.ic_drop), contentDescription = null, modifier = GlanceModifier.size(18.dp))
             Text(Format.kg(progress.current.weightKg), style = style(21.sp, weight = FontWeight.Bold), maxLines = 1)
             Text(context.getString(R.string.widget_left, Format.kg(progress.remainingKg)), style = style(10.sp, R.color.kd_muted), maxLines = 1)
+        }
+    }
+}
+
+/** The home screen can be seen by anyone nearby: no weight, BMI, dates or chart here. */
+@Composable
+private fun Hidden(progress: Progress) {
+    val context = LocalContext.current
+    Column(GlanceModifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        Brand()
+        Text(context.getString(R.string.widget_hidden_weight), style = style(22.sp, weight = FontWeight.Bold), maxLines = 1)
+        Text(
+            context.getString(R.string.widget_path, (progress.fraction * 100).roundToInt()),
+            style = style(12.sp, R.color.kd_mint, FontWeight.Bold), maxLines = 1,
+        )
+        Bar(progress.fraction, GlanceModifier.padding(top = 6.dp, start = 8.dp, end = 8.dp))
+        if (layoutFor(LocalSize.current) != WidgetLayout.SMALL) {
+            val addEntry = actionStartActivity(Intent(context, EntryActivity::class.java))
+            Box(GlanceModifier.padding(top = 8.dp)) {
+                Chip(context.getString(R.string.widget_add), R.color.kd_on_mint, R.color.kd_mint, GlanceModifier.clickable(addEntry))
+            }
         }
     }
 }

@@ -67,7 +67,7 @@ class PastStartTest {
             KiloTheme {
                 val state: AppState? by repository.state.collectAsState(null)
                 var screen by remember { mutableStateOf(Screen.PROGRESS) }
-                KiloApp(state, today, actions, screen, { screen = it }, backup = {})
+                KiloApp(state, today, actions, screen, { screen = it }, backup = {}, settings = {})
             }
         }
         compose.waitUntil(5_000) { compose.onAllNodes(androidx.compose.ui.test.hasText("Дата старту й минулі дні", substring = true)).fetchSemanticsNodes().isNotEmpty() }

@@ -13,6 +13,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.kilodrop.reminder.Reminders
 import app.kilodrop.sync.DriveSync
 
 class MainActivity : ComponentActivity() {
@@ -23,12 +24,18 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         // Opening the app is a good moment to pick up changes from another phone.
-        if (savedInstanceState == null) DriveSync.onAppOpened(this)
+        if (savedInstanceState == null) {
+            DriveSync.onAppOpened(this)
+            Reminders.onAppOpened(this)
+        }
         screen = savedInstanceState?.getString(STATE_SCREEN)?.let(Screen::valueOf) ?: requested(intent)
         setContent {
             KiloTheme {
                 val state by model.state.collectAsStateWithLifecycle()
-                KiloApp(state, rememberToday(), model, screen, { screen = it }, backup = { BackupRoute(it) })
+                KiloApp(
+                    state, rememberToday(), model, screen, { screen = it },
+                    backup = { BackupRoute(it) }, settings = { SettingsRoute(it) },
+                )
             }
         }
     }

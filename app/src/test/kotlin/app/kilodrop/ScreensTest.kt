@@ -156,7 +156,7 @@ class ScreenshotTest {
     @Test
     fun progress() = shot("3-progress") {
         val gappy = AppState(Sample.setup, Sample.entries.filterIndexed { i, _ -> i < 20 || i > 24 })
-        KiloApp(gappy, Sample.today, NoActions, app.kilodrop.ui.Screen.PROGRESS, {}, backup = {})
+        KiloApp(gappy, Sample.today, NoActions, app.kilodrop.ui.Screen.PROGRESS, {}, backup = {}, settings = {})
     }
 
     @Test

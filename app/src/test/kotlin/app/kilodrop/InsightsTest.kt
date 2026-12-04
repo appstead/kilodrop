@@ -21,6 +21,7 @@ import app.kilodrop.domain.WeightEntry
 import app.kilodrop.ui.KiloApp
 import app.kilodrop.ui.KiloTheme
 import app.kilodrop.ui.Screen
+import app.kilodrop.ui.SettingsRoute
 import com.github.takahirom.roborazzi.captureRoboImage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -104,7 +105,7 @@ class InsightsScreenTest {
     private fun open(first: Screen) = compose.setContent {
         KiloTheme {
             var screen by remember { mutableStateOf(first) }
-            KiloApp(state, Sample.today, NoActions, screen, { screen = it }, backup = {})
+            KiloApp(state, Sample.today, NoActions, screen, { screen = it }, backup = {}, settings = {})
         }
     }
 
@@ -126,7 +127,7 @@ class InsightsScreenTest {
         compose.setContent {
             KiloTheme {
                 var screen by remember { mutableStateOf(Screen.PROGRESS) }
-                KiloApp(state, Sample.today, NoActions, screen, { screen = it; opened = it }, backup = {})
+                KiloApp(state, Sample.today, NoActions, screen, { screen = it; opened = it }, backup = {}, settings = { SettingsRoute(it) })
             }
         }
         compose.onNodeWithText("Дані").performClick()

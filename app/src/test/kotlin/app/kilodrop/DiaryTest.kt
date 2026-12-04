@@ -116,7 +116,7 @@ class DiaryScreenTest {
         compose.setContent {
             KiloTheme {
                 var screen by remember { mutableStateOf(Screen.PROGRESS) }
-                KiloApp(Sample.state, Sample.today, NoActions, screen, { screen = it }, backup = {})
+                KiloApp(Sample.state, Sample.today, NoActions, screen, { screen = it }, backup = {}, settings = {})
             }
         }
         compose.onNodeWithText("Щоденник").performClick()

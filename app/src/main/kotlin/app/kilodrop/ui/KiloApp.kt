@@ -51,6 +51,7 @@ fun KiloApp(
     screen: Screen,
     onScreen: (Screen) -> Unit,
     backup: @Composable (onBack: () -> Unit) -> Unit,
+    settings: @Composable (onBackup: () -> Unit) -> Unit,
 ) {
     var editingDay by rememberSaveable { mutableStateOf<Long?>(null) }
 
@@ -107,7 +108,7 @@ fun KiloApp(
 
             Screen.DATA -> SetupScreen(
                 initial = setup, currentWeightKg = currentKg, entries = state.entries, today = today,
-                settings = { SettingsSection(onBackup = { onScreen(Screen.BACKUP) }) },
+                settings = { settings { onScreen(Screen.BACKUP) } },
                 onClose = { onScreen(Screen.PROGRESS) },
                 onSave = { new, _, fillDays ->
                     actions.saveSetup(new, null)

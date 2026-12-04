@@ -157,6 +157,15 @@
     <string name="insights_progress">%1$s  %2$s: ранків %3$d з %4$d</string>
     <string name="insights_how">Рахуються лише ранки, коли є вага і за попередній день. Тег описує день напередодні.</string>
     <string name="backup_hint">Копія у файл і синхронізація з Google Drive</string>
+    <string name="reminder_setting">Нагадувати зважитись</string>
+    <string name="reminder_hint">Раз на день, якщо ваги за сьогодні ще нема. Android може трохи затримати нагадування, щоб берегти батарею.</string>
+    <string name="reminder_time">О %1$s  ·  змінити ›</string>
+    <string name="reminder_time_title">Коли нагадувати</string>
+    <string name="reminder_blocked">Сповіщення для KiloDrop вимкнені в Android, тому нагадування не прийде.</string>
+    <string name="reminder_open_settings">Відкрити налаштування сповіщень</string>
+    <string name="reminder_channel">Нагадування зважитись</string>
+    <string name="reminder_title">Час зважитися</string>
+    <string name="reminder_text">Внеси сьогоднішню вагу, це кілька секунд.</string>
 
     <string name="diary_title">Щоденник</string>
     <string name="diary_search">Пошук у нотатках і тегах</string>

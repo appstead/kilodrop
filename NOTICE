@@ -1,0 +1,65 @@
+KiloDrop - Android weight tracker
+Copyright (C) 2026 appstead
+Source code: https://github.com/appstead/kilodrop
+
+SPDX-License-Identifier: AGPL-3.0-or-later
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version, together with the additional terms below.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+
+You should have received a copy of the GNU Affero General Public License along
+with this program (file LICENSE). If not, see <https://www.gnu.org/licenses/>.
+
+
+ADDITIONAL TERMS UNDER SECTION 7 OF THE LICENSE
+===============================================
+
+1. Additional permission: Google Play services.
+   If you modify this Program, or any covered work, by linking or combining it
+   with the Google Play services client libraries (com.google.android.gms:*),
+   or a modified version of those libraries, containing parts covered by the
+   terms of the Android Software Development Kit License, the licensors of this
+   Program grant you additional permission to convey the resulting work. The
+   Corresponding Source of such a combination need not include the source code
+   of those libraries. This permission covers those libraries only.
+
+2. Attribution (section 7(b)).
+   You must preserve the copyright notice "Copyright (C) 2026 appstead", this
+   file and the link to the original source code, both in the source and in the
+   Appropriate Legal Notices shown by the user interface.
+
+3. Modified versions (section 7(c)).
+   Misrepresenting the origin of this Program is prohibited. A modified version
+   must be marked, in a reasonable way, as different from the original and must
+   not suggest that it comes from or is endorsed by the original authors.
+
+4. Names and logo (section 7(e)).
+   No rights are granted under trademark law to the name "KiloDrop" or to the
+   KiloDrop drop logo. A modified version that is distributed must use a
+   different name and a different icon. Stating that it is based on KiloDrop is
+   allowed.
+
+
+THIRD-PARTY COMPONENTS
+======================
+
+These keep their own licenses.
+
+  Component                                   License
+  AndroidX, Jetpack Compose, Glance, Room,    Apache License 2.0
+  WorkManager                                 (licenses/Apache-2.0.txt)
+  Kotlin and kotlinx libraries                Apache License 2.0
+  Guava ListenableFuture, JSpecify            Apache License 2.0
+  Google Play services client libraries       Android Software Development Kit
+                                              License (see additional term 1)
+  Manrope font                                SIL Open Font License 1.1
+                                              (licenses/OFL-Manrope.txt)
+  Unbounded font                              SIL Open Font License 1.1
+                                              (licenses/OFL-Unbounded.txt)
+  Gradle wrapper (build only)                 Apache License 2.0

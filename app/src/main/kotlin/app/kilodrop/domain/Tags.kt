@@ -3,6 +3,15 @@
 
 package app.kilodrop.domain
 
+/** A tag as the insights and the diary see it: a built-in one or the user's own. */
+sealed interface DayTag {
+    data class BuiltIn(val tag: Tag) : DayTag
+    data class Own(val name: String) : DayTag
+}
+
+val WeightEntry.dayTags: List<DayTag>
+    get() = tags.sorted().map(DayTag::BuiltIn) + customTags.sorted().map(DayTag::Own)
+
 /**
  * Tags the user makes up. There is no separate list of them: a tag exists as long as some day
  * carries it, so it syncs and is backed up with the days and a mistyped one disappears by itself.

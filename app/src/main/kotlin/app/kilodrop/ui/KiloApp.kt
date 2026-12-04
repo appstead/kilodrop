@@ -5,6 +5,7 @@ package app.kilodrop.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
@@ -21,7 +22,7 @@ import app.kilodrop.domain.Setup
 import app.kilodrop.domain.WeightEntry
 import java.time.LocalDate
 
-enum class Screen { PROGRESS, BODY, DATA, DAYS, BACKUP }
+enum class Screen { PROGRESS, INSIGHTS, BODY, DATA, DAYS, BACKUP }
 
 interface KiloActions {
     fun saveSetup(setup: Setup, todayWeight: WeightEntry?)
@@ -75,15 +76,21 @@ fun KiloApp(
         }
         val currentKg = remember(setup.goal, state.entries) { ProgressCalculator.series(setup.goal, state.entries).last().weightKg }
         when (screen) {
-            Screen.PROGRESS -> ProgressScreen(
-                setup, state.entries, today,
-                onAdd = { editingDay = today.toEpochDay() },
-                onEdit = { editingDay = it.toEpochDay() },
-                onBody = { onScreen(Screen.BODY) },
-                onData = { onScreen(Screen.DATA) },
-                onDays = { onScreen(Screen.DAYS) },
-                onBackup = { onScreen(Screen.BACKUP) },
-            )
+            Screen.PROGRESS, Screen.INSIGHTS -> Column(Modifier.fillMaxSize()) {
+                Box(Modifier.weight(1f)) {
+                    if (screen == Screen.INSIGHTS) {
+                        InsightsScreen(setup.goal, state.entries, onBack = { onScreen(Screen.PROGRESS) })
+                    } else {
+                        ProgressScreen(
+                            setup, state.entries, today,
+                            onEdit = { editingDay = it.toEpochDay() },
+                            onBody = { onScreen(Screen.BODY) },
+                            onDays = { onScreen(Screen.DAYS) },
+                        )
+                    }
+                }
+                BottomBar(screen, onScreen, onAdd = { editingDay = today.toEpochDay() })
+            }
 
             Screen.BODY -> BodyScreen(
                 setup, currentKg, today,
@@ -94,10 +101,11 @@ fun KiloApp(
                 },
             )
 
-            Screen.BACKUP -> backup { onScreen(Screen.PROGRESS) }
+            Screen.BACKUP -> backup { onScreen(Screen.DATA) }
 
             Screen.DATA -> SetupScreen(
                 initial = setup, currentWeightKg = currentKg, entries = state.entries, today = today,
+                settings = { SettingsSection(onBackup = { onScreen(Screen.BACKUP) }) },
                 onClose = { onScreen(Screen.PROGRESS) },
                 onSave = { new, _, fillDays ->
                     actions.saveSetup(new, null)

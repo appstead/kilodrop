@@ -64,6 +64,7 @@ import app.kilodrop.chart.ChartModel
 import app.kilodrop.chart.ChartStyle
 import app.kilodrop.chart.WeightChart
 import app.kilodrop.domain.BmiCategory
+import app.kilodrop.domain.DayTag
 import app.kilodrop.domain.Tag
 import java.time.LocalDate
 
@@ -210,6 +211,18 @@ val Tag.label: Int
         Tag.LOW_SLEEP -> R.string.tag_low_sleep
         Tag.SALTY -> R.string.tag_salty
     }
+
+val DayTag.emoji: String
+    get() = when (this) {
+        is DayTag.BuiltIn -> tag.emoji
+        is DayTag.Own -> "🏷️"
+    }
+
+@Composable
+fun DayTag.title(): String = when (this) {
+    is DayTag.BuiltIn -> stringResource(tag.label)
+    is DayTag.Own -> name
+}
 
 val BmiCategory.label: Int
     get() = when (this) {

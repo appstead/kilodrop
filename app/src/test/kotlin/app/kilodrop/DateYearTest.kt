@@ -59,7 +59,7 @@ class DateYearTest {
     @Test
     fun `a start in an earlier year is shown with its year under the chart and in the history`() {
         compose.setContent {
-            KiloTheme { ProgressScreen(longSetup, longHistory, Sample.today, {}, {}, {}, {}, {}, {}) }
+            KiloTheme { ProgressScreen(longSetup, longHistory, Sample.today, {}, {}, {}) }
         }
         compose.onNodeWithText("1 жовт 2024").assertIsDisplayed()
         compose.onNodeWithText("Вт, 10 червня 2025").assertIsDisplayed()

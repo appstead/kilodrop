@@ -96,6 +96,7 @@ fun SetupScreen(
     onSave: (Setup, todayWeightKg: Double?, fillDays: Boolean) -> Unit,
     onClose: (() -> Unit)?,
     onRestore: (() -> Unit)? = null,
+    settings: @Composable () -> Unit = {},
 ) {
     val firstRun = initial == null
     var step by rememberSaveable { mutableIntStateOf(1) }
@@ -210,6 +211,7 @@ fun SetupScreen(
             ScreenColumn(Modifier.weight(1f).verticalScroll(rememberScrollState()).testTag("setup")) {
                 if (!firstRun) {
                     Heading(stringResource(R.string.my_data))
+                    settings()
                     Label(stringResource(R.string.section_goal), 16.sp, FontWeight.ExtraBold, modifier = Modifier.padding(top = 8.dp))
                     GoalFields()
                     if (complete && startDate < today) {

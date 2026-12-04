@@ -39,9 +39,9 @@ import app.kilodrop.ui.BackupScreen
 import app.kilodrop.ui.BodyScreen
 import app.kilodrop.ui.DaysScreen
 import app.kilodrop.ui.EntryForm
+import app.kilodrop.ui.KiloApp
 import app.kilodrop.ui.KiloTheme
 import app.kilodrop.ui.LocalKiloColors
-import app.kilodrop.ui.ProgressScreen
 import app.kilodrop.ui.SetupScreen
 import app.kilodrop.widget.WidgetContent
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -155,7 +155,8 @@ class ScreenshotTest {
 
     @Test
     fun progress() = shot("3-progress") {
-        ProgressScreen(Sample.setup, Sample.entries.filterIndexed { i, _ -> i < 20 || i > 24 }, Sample.today, {}, {}, {}, {}, {}, {})
+        val gappy = AppState(Sample.setup, Sample.entries.filterIndexed { i, _ -> i < 20 || i > 24 })
+        KiloApp(gappy, Sample.today, NoActions, app.kilodrop.ui.Screen.PROGRESS, {}, backup = {})
     }
 
     @Test

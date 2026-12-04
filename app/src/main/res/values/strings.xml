@@ -145,8 +145,20 @@
     <string name="widget_bmi_short">ІМТ %1$s</string>
     <string name="widget_chart">Графік ваги</string>
 
+    <string name="insights_title">Причини</string>
+    <string name="insights_subtitle">Середня зміна ваги наступного ранку. Це збіги, а не доведені причини.</string>
+    <string name="insights_empty">Додавай теги, коли вносиш вагу. Після %1$d ранків з тегом тут з’явиться, куди після нього рухається вага.</string>
+    <string name="insights_untagged">Після днів без тегів</string>
+    <string name="insights_up">Тягне вгору</string>
+    <string name="insights_helps">Допомагає</string>
+    <string name="insights_no_effect">Майже без змін</string>
+    <string name="insights_too_few">Ще мало даних</string>
+    <string name="insights_mornings">Ранків: %1$d</string>
+    <string name="insights_progress">%1$s  %2$s: ранків %3$d з %4$d</string>
+    <string name="insights_how">Рахуються лише ранки, коли є вага і за попередній день. Тег описує день напередодні.</string>
+    <string name="backup_hint">Копія у файл і синхронізація з Google Drive</string>
+
     <string name="bmi_short">ІМТ</string>
-    <string name="backup_short">Копія</string>
     <string name="backup_title">Резервна копія</string>
     <string name="restore_offer">Вже є копія? Відновити</string>
     <string name="drive_explainer">Історія зберігається в прихованій теці застосунку на твоєму Google Drive і зливається між телефонами. Інших файлів KiloDrop не бачить.</string>

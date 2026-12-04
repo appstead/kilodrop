@@ -10,6 +10,7 @@ import app.kilodrop.domain.Setup
 import app.kilodrop.domain.Sex
 import app.kilodrop.domain.Tag
 import app.kilodrop.domain.WeightEntry
+import app.kilodrop.ui.KiloActions
 import java.time.LocalDate
 import kotlin.math.min
 import kotlin.math.pow
@@ -41,4 +42,12 @@ object Sample {
     }
 
     val state = AppState(setup, entries)
+}
+
+/** For screens that are only looked at. */
+object NoActions : KiloActions {
+    override fun saveSetup(setup: Setup, todayWeight: WeightEntry?) = Unit
+    override fun saveEntry(entry: WeightEntry) = Unit
+    override fun saveHistory(setup: Setup?, entries: List<WeightEntry>) = Unit
+    override fun deleteEntry(date: LocalDate) = Unit
 }

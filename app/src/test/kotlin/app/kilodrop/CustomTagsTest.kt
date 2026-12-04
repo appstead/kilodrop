@@ -6,6 +6,7 @@ package app.kilodrop
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -150,6 +151,13 @@ class CustomTagFormTest {
         compose.onNodeWithText("Пізня вечеря").assertIsDisplayed()
         compose.onNodeWithText("Зберегти").performScrollTo().performClick()
         assertEquals(setOf("Кава", "Пізня вечеря"), saved!!.customTags)
+    }
+
+    @Test
+    fun `the field for a new tag is ready for typing at once`() {
+        open()
+        compose.onNodeWithText("+ свій тег").performClick()
+        compose.onNodeWithTag("new-tag").assertIsFocused()
     }
 
     @Test

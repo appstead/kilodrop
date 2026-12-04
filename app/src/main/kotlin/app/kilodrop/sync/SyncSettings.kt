@@ -4,10 +4,8 @@
 package app.kilodrop.sync
 
 import android.content.Context
-import android.content.SharedPreferences
-import kotlinx.coroutines.channels.awaitClose
+import app.kilodrop.data.observe
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
 
 enum class SyncProblem { NONE, NEEDS_LOGIN, FAILED }
 
@@ -23,12 +21,7 @@ class SyncSettings(context: Context) {
             problem = SyncProblem.valueOf(prefs.getString(PROBLEM, null) ?: SyncProblem.NONE.name),
         )
 
-    val status: Flow<SyncStatus> = callbackFlow {
-        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, _ -> trySend(current) }
-        prefs.registerOnSharedPreferenceChangeListener(listener)
-        trySend(current)
-        awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
-    }
+    val status: Flow<SyncStatus> = prefs.observe { current }
 
     fun setEnabled(enabled: Boolean) {
         prefs.edit().putBoolean(ENABLED, enabled).putString(PROBLEM, SyncProblem.NONE.name).apply()

@@ -46,10 +46,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -113,7 +115,9 @@ fun EntryForm(
     ) {
         Heading(stringResource(if (date == today) R.string.entry_title else R.string.entry_title_other), size = 20.sp)
         Box(Modifier.clip(CircleShape).background(colors.card2).clickable { picking = true }.padding(horizontal = 14.dp, vertical = 8.dp)) {
-            Label("🗓️  ${Format.mediumDate(date, today)}  ▾", 12.sp, FontWeight.Bold)
+            IconText(R.drawable.ic_calendar, colors.mint) {
+                Label("${Format.mediumDate(date, today)}  ▾", 12.sp, FontWeight.Bold)
+            }
         }
         // Switching the date reloads that day's values.
         key(day) {
@@ -166,13 +170,15 @@ fun EntryForm(
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Tag.entries.forEach { tag ->
                     val on = tag.name in tags
-                    TagChip("${tag.emoji} ${stringResource(tag.label)}", on) {
+                    TagChip(stringResource(tag.label), on, tag.icon, colorResource(tag.colorRes)) {
                         tags = if (on) tags - tag.name else tags + tag.name
                     }
                 }
                 (knownCustom + custom).distinct().forEach { name ->
                     val on = name in custom
-                    TagChip(name, on) { custom = if (on) custom - name else custom + name }
+                    TagChip(name, on, R.drawable.ic_tag_own, colorResource(R.color.kd_tag_own)) {
+                        custom = if (on) custom - name else custom + name
+                    }
                 }
                 TagChip(stringResource(R.string.tag_new), false) { newTag = if (newTag == null) "" else null }
             }
@@ -219,13 +225,16 @@ fun EntryForm(
 }
 
 @Composable
-private fun TagChip(text: String, on: Boolean, onClick: () -> Unit) {
+private fun TagChip(text: String, on: Boolean, icon: Int? = null, iconTint: Color = Color.Unspecified, onClick: () -> Unit) {
     Box(
         Modifier.clip(CircleShape).background(if (on) colors.mintSoft else colors.card2)
             .border(1.5.dp, if (on) colors.mint else colors.card2, CircleShape)
             .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp),
     ) {
-        Label(text, 12.sp, FontWeight.Bold, if (on) colors.mint else colors.text)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            icon?.let { KiloIcon(it, iconTint, size = 18.dp) }
+            Label(text, 12.sp, FontWeight.Bold, if (on) colors.mint else colors.text)
+        }
     }
 }
 

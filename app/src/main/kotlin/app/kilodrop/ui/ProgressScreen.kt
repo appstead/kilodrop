@@ -3,6 +3,8 @@
 
 package app.kilodrop.ui
 
+import android.content.Context
+import android.graphics.drawable.Drawable
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -23,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
@@ -66,7 +69,10 @@ fun ProgressScreen(
     val visible: List<Point> = range.days?.let { days ->
         series.filter { it.date > today.minusDays(days) }.ifEmpty { listOf(series.last()) }
     } ?: series
-    val marks = entries.mapNotNull { e -> chartTags.firstOrNull { it in e.tags }?.let { e.date to it.emoji } }.toMap()
+    val context = LocalContext.current
+    val marks = remember(entries, context) {
+        entries.mapNotNull { e -> chartTags.firstOrNull { it in e.tags }?.let { e.date to chartMark(context, it) } }.toMap()
+    }
     val history = remember(goal, entries) {
         val previous = series.zipWithNext().associate { (a, b) -> b.date to a.weightKg }
         entries.sortedByDescending { it.date }.map { it to previous[it.date]?.let { p -> round1(it.weightKg - p) } }
@@ -90,7 +96,7 @@ fun ProgressScreen(
             }
         }
         if (progress.streakDays >= 2) {
-            item { Label(stringResource(R.string.streak, progress.streakDays), 12.sp, FontWeight.Bold, colors.goal, Modifier.padding(start = 8.dp)) }
+            item { Streak(progress.streakDays) }
         }
         item { Segmented(ChartRange.entries.map { it to stringResource(it.title) }, range, { range = it }) }
         item {
@@ -117,21 +123,31 @@ fun ProgressScreen(
             // Always visible: this is also the way to move the start into the past.
             val missing = ProgressCalculator.missingDays(goal, entries, today)
             KiloCard(Modifier.fillMaxWidth(), color = colors.card2, onClick = onDays) {
-                Label(
-                    "🗓️  " + (if (missing > 0) stringResource(R.string.fill_missing, missing) else stringResource(R.string.start_and_days)) + "  ›",
-                    weight = FontWeight.ExtraBold,
-                )
-                Label(
-                    stringResource(R.string.start_summary, Format.longDate(goal.startDate), Format.kg(goal.startWeightKg)),
-                    11.sp, color = colors.muted, modifier = Modifier.padding(top = 2.dp),
-                )
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    IconBadge(R.drawable.ic_calendar, colors.mint)
+                    Column(Modifier.weight(1f)) {
+                        Label(
+                            (if (missing > 0) stringResource(R.string.fill_missing, missing) else stringResource(R.string.start_and_days)) + "  ›",
+                            weight = FontWeight.ExtraBold,
+                        )
+                        Label(
+                            stringResource(R.string.start_summary, Format.longDate(goal.startDate), Format.kg(goal.startWeightKg)),
+                            11.sp, color = colors.muted, modifier = Modifier.padding(top = 2.dp),
+                        )
+                    }
+                }
             }
         }
         if (progress.reached) {
             item {
                 KiloCard(Modifier.fillMaxWidth(), color = colors.mintSoft) {
-                    Heading(stringResource(R.string.reached_title), size = 18.sp)
-                    Label(stringResource(R.string.since_start, Format.signed(-progress.lostKg)))
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        IconBadge(R.drawable.ic_trophy, colors.mint)
+                        Column {
+                            Heading(stringResource(R.string.reached_title), size = 18.sp)
+                            Label(stringResource(R.string.since_start, Format.signed(-progress.lostKg)))
+                        }
+                    }
                 }
             }
         }
@@ -162,6 +178,10 @@ fun ProgressScreen(
     }
 }
 
+/** The icon of [tag] as the chart draws it above a day. */
+private fun chartMark(context: Context, tag: Tag): Drawable =
+    context.getDrawable(tag.icon)!!.mutate().apply { setTint(context.getColor(tag.colorRes)) }
+
 @Composable
 private fun dateOrToday(date: LocalDate, today: LocalDate): String =
     if (date == today) stringResource(R.string.today) else Format.shortDate(date, today)
@@ -171,7 +191,7 @@ private fun HistoryRow(entry: WeightEntry, change: Double?, today: LocalDate, on
     KiloCard(Modifier.fillMaxWidth(), onClick = onClick) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Label(if (entry.date == today) stringResource(R.string.today).replaceFirstChar(Char::uppercase) else Format.mediumDate(entry.date, today))
-            Label(entry.tags.sorted().joinToString("") { it.emoji }, 12.sp, modifier = Modifier.weight(1f))
+            TagIcons(entry.tags, Modifier.weight(1f))
             Label(stringResource(R.string.value_kg, Format.kg(entry.weightKg)), weight = FontWeight.ExtraBold)
             change?.let { Label(Format.change(it), 11.sp, FontWeight.Bold, if (it > 0) colors.up else colors.mint) }
         }

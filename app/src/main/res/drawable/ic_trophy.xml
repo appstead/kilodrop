@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 appstead
+  SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillAlpha="0.28"
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M7.5,4H16.5V10A4.5,4.5 0 0 1 7.5,10Z" />
+    <path
+        android:pathData="M7.5,4H16.5V10A4.5,4.5 0 0 1 7.5,10Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:pathData="M7.5,6H4.5V7.5A3.5,3.5 0 0 0 8,11M16.5,6H19.5V7.5A3.5,3.5 0 0 1 16,11"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:pathData="M12,14.5V17.5"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:fillAlpha="0.28"
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M9,17.5H15V20.5H9Z" />
+    <path
+        android:pathData="M9,17.5H15V20.5H9Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+</vector>

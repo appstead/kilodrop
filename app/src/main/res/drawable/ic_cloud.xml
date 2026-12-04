@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 appstead
+  SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillAlpha="0.28"
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M7,18.5H17A4,4 0 0 0 17.6,10.6A5.75,5.75 0 0 0 6.4,10.1A4.25,4.25 0 0 0 7,18.5Z" />
+    <path
+        android:pathData="M7,18.5H17A4,4 0 0 0 17.6,10.6A5.75,5.75 0 0 0 6.4,10.1A4.25,4.25 0 0 0 7,18.5Z"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+    <path
+        android:pathData="M12,15.5V10.5M9.8,12.6L12,10.4L14.2,12.6"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.8" />
+</vector>

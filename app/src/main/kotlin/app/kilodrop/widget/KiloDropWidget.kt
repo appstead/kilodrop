@@ -345,6 +345,10 @@ private fun EmptyState(openApp: Action) {
 private fun Reached(progress: Progress) {
     val context = LocalContext.current
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Image(
+            ImageProvider(R.drawable.ic_trophy), contentDescription = null,
+            modifier = GlanceModifier.size(28.dp), colorFilter = ColorFilter.tint(color(R.color.kd_mint)),
+        )
         Text(context.getString(R.string.reached_title), style = style(16.sp, R.color.kd_mint, FontWeight.Bold))
         Number(progress, 28.sp)
         Text(context.getString(R.string.widget_from_start, Format.signed(-progress.lostKg)), style = style(11.sp, R.color.kd_muted))

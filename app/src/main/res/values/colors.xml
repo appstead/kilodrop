@@ -23,4 +23,13 @@
     <color name="kd_bmi_obesity2">#C93348</color>
     <color name="kd_bmi_obesity3">#A81E55</color>
     <color name="kd_launcher_background">#171C24</color>
+    <color name="kd_tag_pizza">#C4601F</color>
+    <color name="kd_tag_sweets">#C2377F</color>
+    <color name="kd_tag_party">#6E4BD0</color>
+    <color name="kd_tag_gym">#0B8F56</color>
+    <color name="kd_tag_walk">#0E7F9E</color>
+    <color name="kd_tag_alcohol">#9A6B00</color>
+    <color name="kd_tag_sleep">#4258C4</color>
+    <color name="kd_tag_salt">#5C6779</color>
+    <color name="kd_tag_own">#2F7D6B</color>
 </resources>

@@ -29,30 +29,28 @@ import app.kilodrop.R
 @Composable
 fun BottomBar(current: Screen, onScreen: (Screen) -> Unit, onAdd: () -> Unit) {
     Row(Modifier.fillMaxWidth().background(colors.card).padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Tab("📉", R.string.progress, Screen.PROGRESS, current, onScreen)
-        Tab("📔", R.string.diary_title, Screen.DIARY, current, onScreen)
+        Tab(R.drawable.ic_progress, R.string.progress, Screen.PROGRESS, current, onScreen)
+        Tab(R.drawable.ic_diary, R.string.diary_title, Screen.DIARY, current, onScreen)
         val add = stringResource(R.string.add_weight)
         Box(
             Modifier.padding(horizontal = 6.dp).size(60.dp).clip(CircleShape).background(colors.mint).clickable(onClick = onAdd)
                 .semantics { contentDescription = add },
             contentAlignment = Alignment.Center,
         ) { Label("+", 32.sp, FontWeight.Medium, colors.onMint) }
-        Tab("🔍", R.string.insights_title, Screen.INSIGHTS, current, onScreen)
-        Tab("⚙️", R.string.data_short, Screen.DATA, current, onScreen)
+        Tab(R.drawable.ic_insights, R.string.insights_title, Screen.INSIGHTS, current, onScreen)
+        Tab(R.drawable.ic_data, R.string.data_short, Screen.DATA, current, onScreen)
     }
 }
 
 @Composable
-private fun RowScope.Tab(emoji: String, title: Int, screen: Screen, current: Screen, onScreen: (Screen) -> Unit) {
+private fun RowScope.Tab(icon: Int, title: Int, screen: Screen, current: Screen, onScreen: (Screen) -> Unit) {
     val selected = screen == current
     Column(
         Modifier.weight(1f).clickable(enabled = !selected) { onScreen(screen) }.padding(vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Label(emoji, 18.sp)
-        Label(
-            stringResource(title), 11.sp, if (selected) FontWeight.ExtraBold else FontWeight.SemiBold,
-            if (selected) colors.mint else colors.muted,
-        )
+        val tint = if (selected) colors.mint else colors.muted
+        KiloIcon(icon, tint, Modifier.padding(bottom = 2.dp), size = 24.dp)
+        Label(stringResource(title), 11.sp, if (selected) FontWeight.ExtraBold else FontWeight.SemiBold, tint)
     }
 }

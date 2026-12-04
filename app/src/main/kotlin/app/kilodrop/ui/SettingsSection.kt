@@ -30,6 +30,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -112,11 +113,16 @@ fun SettingsSection(
     var picking by rememberSaveable { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         KiloCard(Modifier.fillMaxWidth(), onClick = onBackup) {
-            Label("☁️  " + stringResource(R.string.backup_title) + "  ›", weight = FontWeight.ExtraBold)
-            Label(stringResource(R.string.backup_hint), 11.sp, color = colors.muted)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                IconBadge(R.drawable.ic_cloud, colors.aqua)
+                Column(Modifier.weight(1f)) {
+                    Label(stringResource(R.string.backup_title) + "  ›", weight = FontWeight.ExtraBold)
+                    Label(stringResource(R.string.backup_hint), 11.sp, color = colors.muted)
+                }
+            }
         }
         KiloCard(Modifier.fillMaxWidth()) {
-            SwitchRow("⏰  " + stringResource(R.string.reminder_setting), settings.reminderOn, onReminder, "reminder")
+            SwitchRow(R.drawable.ic_bell, colors.goal, R.string.reminder_setting, settings.reminderOn, onReminder, "reminder")
             Label(stringResource(R.string.reminder_hint), 11.sp, color = colors.muted)
             if (settings.reminderOn) {
                 Label(
@@ -132,7 +138,7 @@ fun SettingsSection(
             }
         }
         KiloCard(Modifier.fillMaxWidth()) {
-            SwitchRow("🙈  " + stringResource(R.string.private_widget), settings.privateWidget, onPrivateWidget, "private")
+            SwitchRow(R.drawable.ic_eye_off, colors.mint, R.string.private_widget, settings.privateWidget, onPrivateWidget, "private")
             Label(stringResource(R.string.private_widget_hint), 11.sp, color = colors.muted)
         }
     }
@@ -140,9 +146,10 @@ fun SettingsSection(
 }
 
 @Composable
-private fun SwitchRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit, tag: String) {
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Label(title, weight = FontWeight.ExtraBold, modifier = Modifier.weight(1f))
+private fun SwitchRow(icon: Int, tint: Color, title: Int, checked: Boolean, onChange: (Boolean) -> Unit, tag: String) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        IconBadge(icon, tint)
+        Label(stringResource(title), weight = FontWeight.ExtraBold, modifier = Modifier.weight(1f))
         Switch(checked, onChange, Modifier.testTag(tag))
     }
 }

@@ -160,6 +160,12 @@ class ScreenshotTest {
     }
 
     @Test
+    fun reached() = shot("3-reached") {
+        val done = AppState(Sample.setup, Sample.entries + WeightEntry(Sample.today.plusDays(1), 77.9, Tag.entries.toSet()))
+        KiloApp(done, Sample.today.plusDays(1), NoActions, app.kilodrop.ui.Screen.PROGRESS, {}, backup = {}, settings = {})
+    }
+
+    @Test
     fun entry() = shot("4-entry") {
         Box(Modifier.background(LocalKiloColors.current.card).padding(top = 16.dp)) {
             EntryForm(Sample.goal, Sample.entries, Sample.today, Sample.today, {}, {})
@@ -199,4 +205,8 @@ class WidgetScreenshotTest {
     @Test fun medium() { night(); shot("w-medium", 328, 150) }
     @Test fun small() { night(); shot("w-small", 152, 152) }
     @Test fun empty() { night(); shot("w-empty", 328, 150, AppState(null, emptyList())) }
+    @Test fun reached() {
+        night()
+        shot("w-reached", 152, 152, AppState(Sample.setup, Sample.entries.dropLast(1) + WeightEntry(Sample.today, 77.9)))
+    }
 }

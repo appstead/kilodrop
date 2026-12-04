@@ -71,10 +71,12 @@ fun InsightsScreen(goal: Goal, entries: List<WeightEntry>, onBack: () -> Unit) {
             SectionTitle(R.string.insights_too_few)
             KiloCard(Modifier.fillMaxWidth()) {
                 insights.tooFew.forEach {
-                    Label(
-                        stringResource(R.string.insights_progress, it.tag.emoji, it.tag.title(), it.mornings, InsightsCalculator.MIN_MORNINGS),
-                        12.sp, color = colors.muted, modifier = Modifier.padding(vertical = 2.dp),
-                    )
+                    IconText(it.tag.icon, it.tag.tint, Modifier.padding(vertical = 3.dp)) {
+                        Label(
+                            stringResource(R.string.insights_progress, it.tag.title(), it.mornings, InsightsCalculator.MIN_MORNINGS),
+                            12.sp, color = colors.muted,
+                        )
+                    }
                 }
             }
         }
@@ -93,7 +95,7 @@ private fun Section(title: Int, effects: List<TagEffect>, largest: Double, color
     effects.forEach { effect ->
         KiloCard(Modifier.fillMaxWidth()) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Label(effect.tag.emoji, 18.sp)
+                IconBadge(effect.tag.icon, effect.tag.tint)
                 Column(Modifier.weight(1f)) {
                     Label(effect.tag.title(), weight = FontWeight.ExtraBold)
                     Label(stringResource(R.string.insights_mornings, effect.mornings), 10.sp, color = colors.muted)

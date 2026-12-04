@@ -60,15 +60,17 @@ fun BodyScreen(
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), Arrangement.spacedBy(8.dp)) {
         TextButton(onClick = onBack) { Label("‹ " + stringResource(R.string.back), 14.sp, FontWeight.Bold) }
         Heading(stringResource(R.string.body_title), Modifier.padding(start = 8.dp))
-        Label(
-            stringResource(
-                R.string.body_profile,
-                stringResource(if (profile.sex == Sex.MALE) R.string.male else R.string.female),
-                stringResource(R.string.age_value, age.years, age.months),
-                profile.heightCm,
-            ),
-            12.sp, color = colors.muted, modifier = Modifier.clickable(onClick = onEditProfile).padding(8.dp),
-        )
+        IconText(R.drawable.ic_pencil, colors.mint, Modifier.clickable(onClick = onEditProfile).padding(8.dp)) {
+            Label(
+                stringResource(
+                    R.string.body_profile,
+                    stringResource(if (profile.sex == Sex.MALE) R.string.male else R.string.female),
+                    stringResource(R.string.age_value, age.years, age.months),
+                    profile.heightCm,
+                ),
+                12.sp, color = colors.muted,
+            )
+        }
         KiloCard(Modifier.fillMaxWidth()) {
             Label(stringResource(R.string.bmi_title), 10.sp, FontWeight.ExtraBold, colors.muted)
             Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {

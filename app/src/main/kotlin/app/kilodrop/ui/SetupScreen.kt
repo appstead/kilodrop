@@ -144,8 +144,8 @@ fun SetupScreen(
     fun PersonFields() {
         Label(stringResource(R.string.sex), weight = FontWeight.ExtraBold, modifier = Modifier.padding(top = 8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            SexCard("👨", stringResource(R.string.male), sex == Sex.MALE, { sex = Sex.MALE }, Modifier.weight(1f))
-            SexCard("👩", stringResource(R.string.female), sex == Sex.FEMALE, { sex = Sex.FEMALE }, Modifier.weight(1f))
+            SexCard(R.drawable.ic_male, stringResource(R.string.male), sex == Sex.MALE, { sex = Sex.MALE }, Modifier.weight(1f))
+            SexCard(R.drawable.ic_female, stringResource(R.string.female), sex == Sex.FEMALE, { sex = Sex.FEMALE }, Modifier.weight(1f))
         }
         InputCard(
             stringResource(R.string.birth_date), birth,
@@ -242,7 +242,9 @@ fun SetupScreen(
                             BmiScale(bmi)
                         }
                     }
-                    Label(stringResource(R.string.local_only), 11.sp, color = colors.muted, modifier = Modifier.fillMaxWidth(), align = TextAlign.Center)
+                    IconText(R.drawable.ic_lock, colors.muted, Modifier.align(Alignment.CenterHorizontally)) {
+                        Label(stringResource(R.string.local_only), 11.sp, color = colors.muted, modifier = Modifier.weight(1f, fill = false))
+                    }
                     if (onRestore != null) {
                         TextButton(onClick = onRestore, modifier = Modifier.align(Alignment.CenterHorizontally)) {
                             Label(stringResource(R.string.restore_offer), 13.sp, FontWeight.Bold, colors.mint)
@@ -287,7 +289,7 @@ fun SetupScreen(
 }
 
 @Composable
-private fun SexCard(emoji: String, text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
+private fun SexCard(icon: Int, text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
     val shape = RoundedCornerShape(20.dp)
     Column(
         modifier.clip(shape).background(if (selected) colors.mintSoft else colors.card)
@@ -295,7 +297,7 @@ private fun SexCard(emoji: String, text: String, selected: Boolean, onClick: () 
             .clickable(onClick = onClick).padding(vertical = 14.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Label(emoji, 28.sp)
+        KiloIcon(icon, if (selected) colors.mint else colors.muted, Modifier.padding(bottom = 4.dp), size = 34.dp)
         Label(text, weight = FontWeight.ExtraBold, color = if (selected) colors.mint else colors.text)
     }
 }
@@ -309,7 +311,7 @@ fun DateCard(label: String, value: String, onClick: () -> Unit, onClear: (() -> 
             if (onClear != null) {
                 Label(stringResource(R.string.clear), 12.sp, FontWeight.Bold, colors.muted, Modifier.clickable(onClick = onClear).padding(6.dp))
             } else {
-                Label("🗓️", 16.sp)
+                KiloIcon(R.drawable.ic_calendar, colors.mint)
             }
         }
     }
@@ -338,7 +340,12 @@ private fun Summary(profile: Profile, goal: Goal, today: LocalDate) {
             Label(stringResource(R.string.target_bmi, Format.kg(bmi), stringResource(Bmi.category(bmi).label)), 12.sp, color = colors.muted)
             val healthy = Bmi.healthyWeightKg(profile.heightCm)
             if (goal.targetWeightKg < healthy.start) {
-                Label(stringResource(R.string.target_underweight, Format.kg(healthy.start)), 12.sp, FontWeight.Bold, colors.up)
+                IconText(R.drawable.ic_warning, colors.up, Modifier.padding(top = 4.dp)) {
+                    Label(
+                        stringResource(R.string.target_underweight, Format.kg(healthy.start)), 12.sp, FontWeight.Bold, colors.up,
+                        Modifier.weight(1f, fill = false),
+                    )
+                }
             }
         }
     }

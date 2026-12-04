@@ -135,9 +135,12 @@ fun DaysScreen(
                         Column(Modifier.weight(1f)) {
                             Label(if (date == today) stringResource(R.string.today).replaceFirstChar(Char::uppercase) else Format.mediumDate(date, today))
                             val mark = if (date == startDate) stringResource(R.string.days_start) else ""
-                            val tags = byDate[date]?.tags.orEmpty().sorted().joinToString("") { it.emoji }
+                            val tags = byDate[date]?.tags.orEmpty()
                             if (mark.isNotEmpty() || tags.isNotEmpty()) {
-                                Label(listOf(mark, tags).filter { it.isNotEmpty() }.joinToString("  "), 11.sp, FontWeight.Bold, colors.goal)
+                                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    if (mark.isNotEmpty()) Label(mark, 11.sp, FontWeight.Bold, colors.goal)
+                                    TagIcons(tags)
+                                }
                             }
                         }
                         val shape = RoundedCornerShape(12.dp)

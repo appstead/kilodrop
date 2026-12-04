@@ -10,6 +10,7 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Shader
 import android.graphics.Typeface
+import android.graphics.drawable.Drawable
 import app.kilodrop.domain.Point
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
@@ -21,7 +22,8 @@ data class ChartModel(
     val points: List<Point>,
     val targetKg: Double?,
     val goalLabel: String? = null,
-    val marks: Map<LocalDate, String> = emptyMap(),
+    /** Small icons pinned above some days, already in their colours. */
+    val marks: Map<LocalDate, Drawable> = emptyMap(),
 )
 
 /** Colors are ARGB. A layer whose color is null is not drawn. */
@@ -29,7 +31,6 @@ data class ChartStyle(
     val line: Int?,
     val goal: Int?,
     val dots: Int? = null,
-    val mark: Int = 0xFF000000.toInt(),
 )
 
 /**
@@ -98,14 +99,13 @@ object WeightChart {
             dot.color = color
             canvas.drawCircle(xs.last(), ys.last(), 4 * density, dot)
 
-            val text = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                this.color = style.mark
-                textSize = 12 * density
-                textAlign = Paint.Align.CENTER
-            }
+            val half = 7 * density
             points.forEachIndexed { i, p ->
-                model.marks[p.date]?.let {
-                    canvas.drawText(it, xs[i].coerceIn(8 * density, width - 8 * density), max(12 * density, ys[i] - 11 * density), text)
+                model.marks[p.date]?.let { icon ->
+                    val x = xs[i].coerceIn(half, width - half)
+                    val bottom = max(2 * half, ys[i] - 7 * density)
+                    icon.setBounds((x - half).toInt(), (bottom - 2 * half).toInt(), (x + half).toInt(), bottom.toInt())
+                    icon.draw(canvas)
                 }
             }
         }

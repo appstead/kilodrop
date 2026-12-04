@@ -46,6 +46,7 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -64,7 +65,6 @@ import app.kilodrop.chart.ChartModel
 import app.kilodrop.chart.ChartStyle
 import app.kilodrop.chart.WeightChart
 import app.kilodrop.domain.BmiCategory
-import app.kilodrop.domain.DayTag
 import app.kilodrop.domain.Tag
 import java.time.LocalDate
 
@@ -168,6 +168,23 @@ fun <T> Segmented(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> 
     }
 }
 
+/** The icons of the built-in tags of a day, in a row. */
+@Composable
+fun TagIcons(tags: Set<Tag>, modifier: Modifier = Modifier) {
+    Row(modifier, Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
+        tags.sorted().forEach {
+            KiloIcon(it.icon, colorResource(it.colorRes), size = 16.dp, description = stringResource(it.label))
+        }
+    }
+}
+
+@Composable
+fun Streak(days: Int) {
+    IconText(R.drawable.ic_flame, colors.goal, Modifier.padding(start = 8.dp)) {
+        Label(stringResource(R.string.streak, days), 12.sp, FontWeight.Bold, colors.goal)
+    }
+}
+
 @Composable
 fun StatCard(label: String, value: String, modifier: Modifier = Modifier, valueColor: Color = colors.text) {
     KiloCard(modifier) {
@@ -192,36 +209,11 @@ fun ChartView(model: ChartModel, height: Dp, modifier: Modifier = Modifier, show
         line = colors.mint.toArgb(),
         goal = colors.goal.toArgb(),
         dots = if (showDots) colors.muted.copy(alpha = 0.75f).toArgb() else null,
-        mark = colors.text.toArgb(),
     )
     val description = stringResource(R.string.widget_chart)
     Canvas(modifier.fillMaxWidth().height(height).semantics { contentDescription = description }) {
         drawIntoCanvas { WeightChart.draw(it.nativeCanvas, size.width, size.height, density, model, style) }
     }
-}
-
-val Tag.label: Int
-    get() = when (this) {
-        Tag.PIZZA -> R.string.tag_pizza
-        Tag.SWEETS -> R.string.tag_sweets
-        Tag.PARTY -> R.string.tag_party
-        Tag.GYM -> R.string.tag_gym
-        Tag.WALK -> R.string.tag_walk
-        Tag.ALCOHOL -> R.string.tag_alcohol
-        Tag.LOW_SLEEP -> R.string.tag_low_sleep
-        Tag.SALTY -> R.string.tag_salty
-    }
-
-val DayTag.emoji: String
-    get() = when (this) {
-        is DayTag.BuiltIn -> tag.emoji
-        is DayTag.Own -> "🏷️"
-    }
-
-@Composable
-fun DayTag.title(): String = when (this) {
-    is DayTag.BuiltIn -> stringResource(tag.label)
-    is DayTag.Own -> name
 }
 
 val BmiCategory.label: Int

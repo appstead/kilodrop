@@ -9,15 +9,15 @@ import java.time.Period
 enum class Sex { MALE, FEMALE }
 
 /** What happened on the day before a morning weigh-in. Persisted by [name]. */
-enum class Tag(val emoji: String) {
-    PIZZA("🍕"),
-    SWEETS("🍰"),
-    PARTY("🎉"),
-    GYM("🏋️"),
-    WALK("🚶"),
-    ALCOHOL("🍺"),
-    LOW_SLEEP("😴"),
-    SALTY("🧂"),
+enum class Tag {
+    PIZZA,
+    SWEETS,
+    PARTY,
+    GYM,
+    WALK,
+    ALCOHOL,
+    LOW_SLEEP,
+    SALTY,
 }
 
 data class Profile(

@@ -66,7 +66,7 @@ class ScreenBehaviourTest {
         var saved: WeightEntry? = null
         entryForm(Sample.today, onSave = { saved = it })
         compose.onNodeWithContentDescription("Менше на 0.1").performClick()
-        compose.onNodeWithText("${Tag.PIZZA.emoji} ", substring = true).performClick()
+        compose.onNodeWithText("Піца").performClick()
         compose.onNodeWithTag("note").performTextReplacement("вечеря")
         compose.onNodeWithText("Зберегти").performScrollTo().performClick()
         assertEquals(WeightEntry(Sample.today, 84.5, setOf(Tag.GYM, Tag.WALK, Tag.PIZZA), "вечеря"), saved)

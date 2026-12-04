@@ -27,7 +27,7 @@
     <string name="height">Зріст</string>
     <string name="current_weight">Вага сьогодні</string>
     <string name="bmi_now">Твій ІМТ зараз</string>
-    <string name="local_only">🔒 Дані залишаються на телефоні, поки не ввімкнено копію</string>
+    <string name="local_only">Дані залишаються на телефоні, поки не ввімкнено копію</string>
 
     <string name="goal_title">Твоя ціль</string>
     <string name="goal_subtitle">Вкажи старт, а решту порахуємо самі</string>
@@ -64,7 +64,7 @@
     <string name="pace_fast">● швидкий темп</string>
     <string name="pace_too_fast">● занадто швидко, краще посунути дедлайн</string>
     <string name="target_bmi">ІМТ на цілі: %1$s (%2$s)</string>
-    <string name="target_underweight">⚠ Така вага нижча за здорову для твого зросту (від %1$s кг)</string>
+    <string name="target_underweight">Така вага нижча за здорову для твого зросту (від %1$s кг)</string>
     <string name="target_not_lower">Бажана вага має бути меншою за стартову</string>
     <string name="save_goal">Зберегти ціль</string>
 
@@ -81,8 +81,8 @@
     <string name="forecast">Прогноз цілі</string>
     <string name="value_kg">%1$s кг</string>
     <string name="not_enough_data">мало даних</string>
-    <string name="reached_title">Ціль взята! 🎉</string>
-    <string name="streak">🔥 Днів поспіль із записом: %1$d</string>
+    <string name="reached_title">Ціль взята!</string>
+    <string name="streak">Днів поспіль із записом: %1$d</string>
     <string name="history">Історія</string>
     <string name="history_empty">Записів ще немає. Натисни «+», щоб внести вагу.</string>
     <string name="bmi_chip">ІМТ %1$s  ›</string>
@@ -107,11 +107,11 @@
     <string name="tag_low_sleep">Мало сну</string>
     <string name="tag_salty">Солоне</string>
     <string name="tag_new">+ свій тег</string>
-    <string name="tag_new_label">Назва тегу, можна з емодзі</string>
+    <string name="tag_new_label">Назва тегу</string>
     <string name="tag_add">Додати</string>
 
     <string name="body_title">Твоє тіло</string>
-    <string name="body_profile">%1$s · %2$s · %3$d см  ✎</string>
+    <string name="body_profile">%1$s · %2$s · %3$d см</string>
     <string name="bmi_title">ІНДЕКС МАСИ ТІЛА</string>
     <string name="bmi_journey">Старт %1$s  →  зараз %2$s  →  ціль %3$s</string>
     <string name="bmi_underweight">Недостатня вага</string>
@@ -154,7 +154,7 @@
     <string name="insights_no_effect">Майже без змін</string>
     <string name="insights_too_few">Ще мало даних</string>
     <string name="insights_mornings">Ранків: %1$d</string>
-    <string name="insights_progress">%1$s  %2$s: ранків %3$d з %4$d</string>
+    <string name="insights_progress">%1$s: ранків %2$d з %3$d</string>
     <string name="insights_how">Рахуються лише ранки, коли є вага і за попередній день. Тег описує день напередодні.</string>
     <string name="backup_hint">Копія у файл і синхронізація з Google Drive</string>
     <string name="private_widget">Приватний віджет</string>

@@ -10,6 +10,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,9 +23,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -88,7 +89,7 @@ fun DiaryScreen(
     ) {
         item { Heading(stringResource(R.string.diary_title), Modifier.padding(horizontal = 8.dp)) }
         if (streak >= 2) {
-            item { Label(stringResource(R.string.streak, streak), 12.sp, FontWeight.Bold, colors.goal, Modifier.padding(start = 8.dp)) }
+            item { Streak(streak) }
         }
         item {
             OutlinedTextField(
@@ -100,7 +101,7 @@ fun DiaryScreen(
                 trailingIcon = if (query.isEmpty()) null else {
                     {
                         val clear = stringResource(R.string.diary_clear)
-                        TextButton(onClick = { query = "" }, modifier = Modifier.semantics { contentDescription = clear }) { Text("✕") }
+                        IconButton(onClick = { query = "" }) { KiloIcon(R.drawable.ic_close, colors.muted, description = clear) }
                     }
                 },
             )
@@ -212,8 +213,13 @@ private fun DayCard(entry: WeightEntry, change: Double?, today: LocalDate, onCli
             Label(stringResource(R.string.value_kg, Format.kg(entry.weightKg)), weight = FontWeight.ExtraBold)
             change?.let { Label(Format.change(it), 11.sp, FontWeight.Bold, if (it > 0) colors.up else colors.mint) }
         }
-        val tags = entry.dayTags.map { "${it.emoji} ${it.title()}" }
-        if (tags.isNotEmpty()) Label(tags.joinToString("   "), 11.sp, FontWeight.Bold, colors.mint, Modifier.padding(top = 4.dp))
+        if (entry.dayTags.isNotEmpty()) {
+            FlowRow(Modifier.padding(top = 6.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                entry.dayTags.forEach { tag ->
+                    IconText(tag.icon, tag.tint) { Label(tag.title(), 11.sp, FontWeight.Bold) }
+                }
+            }
+        }
         if (entry.note.isNotEmpty()) Label(entry.note, 11.sp, color = colors.muted, modifier = Modifier.padding(top = 4.dp))
     }
 }

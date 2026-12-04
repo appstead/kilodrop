@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -54,11 +55,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.kilodrop.R
+import app.kilodrop.domain.CustomTags
 import app.kilodrop.domain.Format
 import app.kilodrop.domain.Goal
 import app.kilodrop.domain.Limits
@@ -116,7 +119,14 @@ fun EntryForm(
         key(day) {
             var weight by rememberSaveable { mutableStateOf(Format.kg(existing?.weightKg ?: earlier?.weightKg ?: goal.startWeightKg)) }
             var tags by rememberSaveable { mutableStateOf(existing?.tags.orEmpty().map { it.name }) }
+            var custom by rememberSaveable { mutableStateOf(existing?.customTags.orEmpty().toList()) }
+            var newTag by rememberSaveable { mutableStateOf<String?>(null) }
             var note by rememberSaveable { mutableStateOf(existing?.note.orEmpty()) }
+            val knownCustom = remember(entries) { CustomTags.known(entries) }
+            fun addTag() {
+                CustomTags.resolve(newTag.orEmpty(), knownCustom + custom)?.let { if (it !in custom) custom = custom + it }
+                newTag = null
+            }
             val parsed = Format.parseWeight(weight)
             fun step(tenths: Int) {
                 val base = Format.parseWeight(weight) ?: earlier?.weightKg ?: goal.startWeightKg
@@ -156,14 +166,28 @@ fun EntryForm(
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Tag.entries.forEach { tag ->
                     val on = tag.name in tags
-                    Box(
-                        Modifier.clip(CircleShape).background(if (on) colors.mintSoft else colors.card2)
-                            .border(1.5.dp, if (on) colors.mint else colors.card2, CircleShape)
-                            .clickable { tags = if (on) tags - tag.name else tags + tag.name }
-                            .padding(horizontal = 14.dp, vertical = 8.dp),
-                    ) {
-                        Label("${tag.emoji} ${stringResource(tag.label)}", 12.sp, FontWeight.Bold, if (on) colors.mint else colors.text)
+                    TagChip("${tag.emoji} ${stringResource(tag.label)}", on) {
+                        tags = if (on) tags - tag.name else tags + tag.name
                     }
+                }
+                (knownCustom + custom).distinct().forEach { name ->
+                    val on = name in custom
+                    TagChip(name, on) { custom = if (on) custom - name else custom + name }
+                }
+                TagChip(stringResource(R.string.tag_new), false) { newTag = if (newTag == null) "" else null }
+            }
+            newTag?.let { typed ->
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = typed,
+                        onValueChange = { newTag = it.take(CustomTags.MAX_LENGTH) },
+                        label = { Text(stringResource(R.string.tag_new_label)) },
+                        modifier = Modifier.weight(1f).testTag("new-tag"),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { addTag() }),
+                    )
+                    TextButton(onClick = ::addTag) { Label(stringResource(R.string.tag_add), 13.sp, FontWeight.Bold, colors.mint) }
                 }
             }
             OutlinedTextField(
@@ -175,7 +199,11 @@ fun EntryForm(
             )
             PrimaryButton(
                 stringResource(R.string.save),
-                onClick = { onSave(WeightEntry(date, parsed!!, Tag.entries.filter { it.name in tags }.toSet(), note)) },
+                onClick = {
+                    // A tag still being typed counts: pressing Save must not drop it.
+                    addTag()
+                    onSave(WeightEntry(date, parsed!!, Tag.entries.filter { it.name in tags }.toSet(), note, custom.toSet()))
+                },
                 enabled = parsed != null,
             )
             if (existing != null) {
@@ -187,6 +215,17 @@ fun EntryForm(
     }
     if (picking) {
         KiloDatePicker(date, goal.startDate.coerceAtMost(today)..today, { day = it.toEpochDay() }, { picking = false })
+    }
+}
+
+@Composable
+private fun TagChip(text: String, on: Boolean, onClick: () -> Unit) {
+    Box(
+        Modifier.clip(CircleShape).background(if (on) colors.mintSoft else colors.card2)
+            .border(1.5.dp, if (on) colors.mint else colors.card2, CircleShape)
+            .clickable(onClick = onClick).padding(horizontal = 14.dp, vertical = 8.dp),
+    ) {
+        Label(text, 12.sp, FontWeight.Bold, if (on) colors.mint else colors.text)
     }
 }
 

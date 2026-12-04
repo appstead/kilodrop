@@ -3,6 +3,7 @@
 
 package app.kilodrop.sync
 
+import app.kilodrop.domain.CustomTags
 import app.kilodrop.domain.Goal
 import app.kilodrop.domain.Limits
 import app.kilodrop.domain.Profile
@@ -19,7 +20,8 @@ class BackupFormatException(message: String, cause: Throwable? = null) : Excepti
 /** The JSON file written to Google Drive and to exported backups. */
 object BackupCodec {
     private const val APP = "KiloDrop"
-    const val VERSION = 1
+    /** 2 added the user's own tags. Older files are still read. */
+    const val VERSION = 2
 
     fun encode(snapshot: Snapshot): String {
         val root = JSONObject().put("app", APP).put("version", VERSION)
@@ -48,6 +50,7 @@ object BackupCodec {
             } else {
                 json.put("weightKg", entry.weightKg)
                     .put("tags", JSONArray(entry.tags.sorted().map { it.name }))
+                    .put("customTags", JSONArray(entry.customTags.sorted()))
                     .put("note", entry.note)
             }
             entries.put(json)
@@ -92,10 +95,15 @@ object BackupCodec {
         val date = LocalDate.parse(json.getString("date"))
         val updatedAt = json.getLong("updatedAt")
         if (json.optBoolean("deleted")) return EntryRecord(date, null, updatedAt)
-        val names = json.optJSONArray("tags")?.let { a -> (0 until a.length()).map(a::getString) }.orEmpty()
+        val names = strings(json, "tags")
         val tags = Tag.entries.filter { it.name in names }.toSet()
-        return EntryRecord(date, WeightEntry(date, weight(json, "weightKg"), tags, json.optString("note")), updatedAt)
+        val custom = strings(json, "customTags").mapNotNull(CustomTags::clean).toSet()
+        val entry = WeightEntry(date, weight(json, "weightKg"), tags, json.optString("note"), custom)
+        return EntryRecord(date, entry, updatedAt)
     }
+
+    private fun strings(json: JSONObject, key: String): List<String> =
+        json.optJSONArray(key)?.let { a -> (0 until a.length()).map(a::getString) }.orEmpty()
 
     private fun weight(json: JSONObject, key: String): Double =
         json.getDouble(key).also { require(it in Limits.weightKg) { "$key out of range" } }

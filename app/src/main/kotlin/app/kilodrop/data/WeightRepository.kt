@@ -4,6 +4,7 @@
 package app.kilodrop.data
 
 import app.kilodrop.domain.AppState
+import app.kilodrop.domain.CustomTags
 import app.kilodrop.domain.Goal
 import app.kilodrop.domain.Profile
 import app.kilodrop.domain.Setup
@@ -114,6 +115,7 @@ private fun EntryRow.toDomain() = WeightEntry(
     // Unknown names are skipped so a removed tag never breaks reading old data.
     tags = tags.split(',').mapNotNull { name -> Tag.entries.firstOrNull { it.name == name } }.toSet(),
     note = note,
+    customTags = customTags.split('\n').mapNotNull(CustomTags::clean).toSet(),
 )
 
 private fun WeightEntry.toRow(updatedAt: Long) = EntryRow(
@@ -122,6 +124,7 @@ private fun WeightEntry.toRow(updatedAt: Long) = EntryRow(
     tags = tags.sorted().joinToString(",") { it.name },
     note = note.trim(),
     updatedAt = updatedAt,
+    customTags = customTags.mapNotNull(CustomTags::clean).sorted().joinToString("\n"),
 )
 
 private fun SetupRow.toDomain() = Setup(

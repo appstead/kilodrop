@@ -106,6 +106,9 @@
     <string name="tag_alcohol">Алкоголь</string>
     <string name="tag_low_sleep">Мало сну</string>
     <string name="tag_salty">Солоне</string>
+    <string name="tag_new">+ свій тег</string>
+    <string name="tag_new_label">Назва тегу, можна з емодзі</string>
+    <string name="tag_add">Додати</string>
 
     <string name="body_title">Твоє тіло</string>
     <string name="body_profile">%1$s · %2$s · %3$d см  ✎</string>

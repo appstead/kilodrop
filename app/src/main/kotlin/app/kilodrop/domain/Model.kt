@@ -44,12 +44,14 @@ data class Goal(
     val deadline: LocalDate? = null,
 )
 
-/** A morning weigh-in. [tags] and [note] describe the day before. */
+/** A morning weigh-in. [tags], [customTags] and [note] describe the day before. */
 data class WeightEntry(
     val date: LocalDate,
     val weightKg: Double,
     val tags: Set<Tag> = emptySet(),
     val note: String = "",
+    /** The user's own tags, as typed. See [CustomTags]. */
+    val customTags: Set<String> = emptySet(),
 )
 
 data class Setup(val profile: Profile, val goal: Goal)

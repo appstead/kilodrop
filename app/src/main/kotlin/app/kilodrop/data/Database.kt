@@ -4,6 +4,8 @@
 package app.kilodrop.data
 
 import android.content.Context
+import androidx.room3.AutoMigration
+import androidx.room3.ColumnInfo
 import androidx.room3.Dao
 import androidx.room3.Database
 import androidx.room3.Entity
@@ -27,6 +29,8 @@ data class EntryRow(
     val updatedAt: Long,
     /** Deleted days are kept as markers so a sync does not bring them back. */
     val deleted: Boolean = false,
+    /** The user's own tags, one per line. Added in version 2. */
+    @ColumnInfo(defaultValue = "") val customTags: String = "",
 )
 
 /** Single row table holding the profile and the current goal. */
@@ -91,7 +95,11 @@ interface KiloDao {
     }
 }
 
-@Database(entities = [EntryRow::class, SetupRow::class], version = 1)
+@Database(
+    entities = [EntryRow::class, SetupRow::class],
+    version = 2,
+    autoMigrations = [AutoMigration(from = 1, to = 2)],
+)
 abstract class KiloDatabase : RoomDatabase() {
     abstract fun dao(): KiloDao
 

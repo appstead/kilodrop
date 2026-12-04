@@ -186,6 +186,9 @@ private fun HistoryRow(entry: WeightEntry, change: Double?, today: LocalDate, on
             Label(stringResource(R.string.value_kg, Format.kg(entry.weightKg)), weight = FontWeight.ExtraBold)
             change?.let { Label(Format.change(it), 11.sp, FontWeight.Bold, if (it > 0) colors.up else colors.mint) }
         }
+        if (entry.customTags.isNotEmpty()) {
+            Label(entry.customTags.sorted().joinToString(" · "), 11.sp, FontWeight.Bold, colors.mint, Modifier.padding(top = 4.dp))
+        }
         if (entry.note.isNotEmpty()) Label(entry.note, 11.sp, color = colors.muted, modifier = Modifier.padding(top = 4.dp))
     }
 }

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 appstead
+  SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<resources>
+    <color name="kd_background">#F4F6F9</color>
+    <color name="kd_card">#FFFFFF</color>
+    <color name="kd_card2">#EEF1F6</color>
+    <color name="kd_line">#E1E6EE</color>
+    <color name="kd_text">#12161D</color>
+    <color name="kd_muted">#6B7486</color>
+    <color name="kd_mint">#0B8F56</color>
+    <color name="kd_aqua">#0E93B8</color>
+    <color name="kd_goal">#B5651D</color>
+    <color name="kd_up">#C93348</color>
+    <color name="kd_on_mint">#FFFFFF</color>
+    <color name="kd_mint_soft">#DDF3E9</color>
+    <color name="kd_bmi_under">#0E93B8</color>
+    <color name="kd_bmi_normal">#0B8F56</color>
+    <color name="kd_bmi_over">#B5651D</color>
+    <color name="kd_bmi_obesity1">#C4501F</color>
+    <color name="kd_bmi_obesity2">#C93348</color>
+    <color name="kd_bmi_obesity3">#A81E55</color>
+    <color name="kd_launcher_background">#171C24</color>
+</resources>

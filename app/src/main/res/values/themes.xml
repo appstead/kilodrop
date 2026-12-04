@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SPDX-FileCopyrightText: 2026 appstead
+  SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<resources>
+    <style name="Theme.KiloDrop" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/kd_background</item>
+    </style>
+    <style name="Theme.KiloDrop.Sheet" parent="Theme.KiloDrop">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+</resources>
